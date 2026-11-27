@@ -154,19 +154,19 @@ export const moreProjects = [
 export const openSource = [
   {
     project: 'Home Assistant frontend',
-    title: 'Address / place search for the location selector',
-    status: 'submitted',
+    title: 'Added address search to the location selector',
+    status: 'merged',
     url: 'https://github.com/home-assistant/frontend/pull/54351',
     relatedIssueUrl: 'https://github.com/home-assistant/frontend/issues/15699',
-    problem:
-      'In the Zone Editor, a zone could only be positioned by dragging the map or typing latitude and longitude.',
-    proposal: [
-      'Adds an address/place search field above the existing map, reusing the frontend’s existing OpenStreetMap search.',
-      'Selecting a result updates the coordinates and moves the marker on the map.',
-      'Existing map editing and radius configuration are unchanged; no Zone data-model or backend changes.',
+    release: '2026.11.25.0 pre-release',
+    releaseUrl: 'https://github.com/home-assistant/frontend/releases/tag/20261125.0',
+    summary:
+      'Made location setup faster: search for a place by name instead of relying on map dragging or latitude and longitude.',
+    highlights: [
+      'Search places with OpenStreetMap.',
+      'Selecting a result updates the map marker and coordinates.',
+      'Works across Home Assistant’s shared location selector.',
     ],
-    considerations:
-      'The change applies to the shared location selector, so review is weighing OpenStreetMap Nominatim usage limits alongside keyboard-accessibility feedback.',
     technologies: ['TypeScript', 'Lit', 'Home Assistant', 'OpenStreetMap'],
   },
 ];

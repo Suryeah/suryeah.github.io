@@ -10,12 +10,19 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-top: 3px solid var(--brand);
   border-radius: 8px;
   background: var(--surface);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .project {
@@ -34,10 +41,16 @@
   line-height: 1.25;
 }
 
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 .status {
-  align-self: flex-start;
   margin: 0;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--bg-secondary);
@@ -46,34 +59,46 @@
   font-size: 12px;
 }
 
-.steps {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0;
+.merged {
+  border-color: color-mix(in srgb, #22c55e 38%, var(--border));
+  background: color-mix(in srgb, #22c55e 12%, var(--surface));
+  color: var(--text);
 }
 
-.steps dt {
-  color: var(--brand);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.steps dd {
-  margin: 0.15rem 0 0;
+.release {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.summary {
+  max-width: 720px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
   line-height: 1.55;
 }
 
-.bullets {
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0;
-  padding-left: 1.1rem;
+  padding: 0;
+  list-style: none;
 }
 
-.bullets li + li {
-  margin-top: 0.2rem;
+.highlights li {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--brand));
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .tags {
@@ -95,4 +120,18 @@
 
 .links a {
   text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .heading {
+    flex-direction: column;
+  }
+
+  .badges {
+    justify-content: flex-start;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+  }
 }

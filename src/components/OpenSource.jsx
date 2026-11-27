@@ -16,29 +16,20 @@ const OpenSource = () => (
       <ul className={styles.list}>
         {openSource.map((item) => (
           <li key={item.url} className={`${styles.card} spotlight`}>
-            <p className={styles.project}>{item.project}</p>
-            <h3 className={styles.title}>{item.title}</h3>
-            <p className={styles.status}>{STATUS_LABELS[item.status]}</p>
-            <dl className={styles.steps}>
+            <div className={styles.heading}>
               <div>
-                <dt>Problem</dt>
-                <dd>{item.problem}</dd>
+                <p className={styles.project}>{item.project}</p>
+                <h3 className={styles.title}>{item.title}</h3>
               </div>
-              <div>
-                <dt>Proposed change</dt>
-                <dd>
-                  <ul className={styles.bullets}>
-                    {item.proposal.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                </dd>
+              <div className={styles.badges}>
+                <span className={`${styles.status} ${styles.merged}`}>{STATUS_LABELS[item.status]}</span>
+                {item.release && <span className={styles.release}>{item.release}</span>}
               </div>
-              {item.considerations && (
-                <div>
-                  <dt>Review considerations</dt>
-                  <dd>{item.considerations}</dd>
-                </div>
-              )}
-            </dl>
+            </div>
+            <p className={styles.summary}>{item.summary}</p>
+            <ul className={styles.highlights}>
+              {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+            </ul>
             <ul className={styles.tags} aria-label="Technologies">
               {item.technologies.map((t) => <li key={t} className="tag">{t}</li>)}
             </ul>
@@ -46,6 +37,11 @@ const OpenSource = () => (
               <a href={item.url} target="_blank" rel="noopener noreferrer">
                 View pull request<span className="sr-only"> on GitHub (opens in new tab)</span>
               </a>
+              {item.releaseUrl && (
+                <a href={item.releaseUrl} target="_blank" rel="noopener noreferrer">
+                  View release notes<span className="sr-only"> on GitHub (opens in new tab)</span>
+                </a>
+              )}
               {item.relatedIssueUrl && (
                 <a href={item.relatedIssueUrl} target="_blank" rel="noopener noreferrer">
                   Related issue<span className="sr-only"> on GitHub (opens in new tab)</span>
