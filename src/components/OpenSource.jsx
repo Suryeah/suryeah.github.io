@@ -1,10 +1,17 @@
 import { openSource } from '../data/portfolioData.js';
+import homeAssistantLogo from '../assets/home-assistant-logo.svg';
+import zephyrLogo from '../assets/zephyr-logo.png';
 import styles from './OpenSource.module.css';
 
 const STATUS_LABELS = {
-  submitted: 'Pull request submitted · see GitHub for current status',
+  submitted: 'Open · review in progress',
   merged: 'Merged',
   closed: 'Closed',
+};
+
+const PROJECT_LOGOS = {
+  'home-assistant': homeAssistantLogo,
+  zephyr: zephyrLogo,
 };
 
 const OpenSource = () => (
@@ -18,11 +25,22 @@ const OpenSource = () => (
           <li key={item.url} className={`${styles.card} spotlight`}>
             <div className={styles.heading}>
               <div>
-                <p className={styles.project}>{item.project}</p>
+                <div className={styles.projectInfo}>
+                  <span className={`${styles.logoFrame} ${item.logo === 'home-assistant' ? styles.homeAssistantFrame : styles.zephyrFrame}`}>
+                    <img
+                      className={styles.projectLogo}
+                      src={PROJECT_LOGOS[item.logo]}
+                      alt={item.logo === 'home-assistant' ? 'Home Assistant logo' : 'Zephyr Project logo'}
+                    />
+                  </span>
+                  <p className={styles.project}>{item.project}</p>
+                </div>
                 <h3 className={styles.title}>{item.title}</h3>
               </div>
               <div className={styles.badges}>
-                <span className={`${styles.status} ${styles.merged}`}>{STATUS_LABELS[item.status]}</span>
+                <span className={`${styles.status} ${item.status === 'merged' ? styles.merged : styles.open}`}>
+                  {STATUS_LABELS[item.status]}
+                </span>
                 {item.release && <span className={styles.release}>{item.release}</span>}
               </div>
             </div>

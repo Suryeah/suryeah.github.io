@@ -153,21 +153,35 @@ export const moreProjects = [
 // status: 'submitted' | 'merged' | 'closed'. Only use 'merged' after confirming on GitHub.
 export const openSource = [
   {
-    project: 'Home Assistant frontend',
+    project: 'Frontend',
+    logo: 'home-assistant',
     title: 'Added address search to the location selector',
     status: 'merged',
     url: 'https://github.com/home-assistant/frontend/pull/54351',
     relatedIssueUrl: 'https://github.com/home-assistant/frontend/issues/15699',
     release: '2026.11.25.0 pre-release',
     releaseUrl: 'https://github.com/home-assistant/frontend/releases/tag/20261125.0',
-    summary:
-      'Made location setup faster: search for a place by name instead of relying on map dragging or latitude and longitude.',
+    summary: 'Search for a place by name to position a zone on the map.',
     highlights: [
-      'Search places with OpenStreetMap.',
-      'Selecting a result updates the map marker and coordinates.',
-      'Works across Home Assistant’s shared location selector.',
+      'Selecting a result updates coordinates and moves the map marker.',
+      'Keeps existing map and radius editing intact.',
     ],
-    technologies: ['TypeScript', 'Lit', 'Home Assistant', 'OpenStreetMap'],
+    technologies: ['TypeScript', 'Lit', 'OpenStreetMap'],
+  },
+  {
+    project: 'Zephyr Project',
+    logo: 'zephyr',
+    title: 'Fixed STM32N6 SRAM_RW MPU region overflow',
+    status: 'submitted',
+    url: 'https://github.com/zephyrproject-rtos/zephyr/pull/127147',
+    relatedIssueUrl: 'https://github.com/zephyrproject-rtos/zephyr/issues/127057',
+    summary:
+      'Fixed SRAM_RW MPU bounds extending about 43 KB into adjacent AXISRAM3 on RAM-loaded STM32N6 userspace images.',
+    highlights: [
+      'Bounds the MPU region to the device-tree SRAM start and size.',
+      'Verified on stm32n6570_dk FSBL and /sb with CONFIG_USERSPACE=y.',
+    ],
+    technologies: ['STM32N6', 'Linker Script', 'MPU'],
   },
 ];
 
