@@ -153,15 +153,15 @@ export const moreProjects = [
 // status: 'submitted' | 'merged' | 'closed'. Only use 'merged' after confirming on GitHub.
 export const openSource = [
   {
-    project: 'Frontend',
+    project: 'Home Assistant Frontend',
     logo: 'home-assistant',
     title: 'Added address search to the location selector',
     status: 'merged',
     url: 'https://github.com/home-assistant/frontend/pull/54351',
     relatedIssueUrl: 'https://github.com/home-assistant/frontend/issues/15699',
-    release: '2026.11.25.0 pre-release',
-    releaseUrl: 'https://github.com/home-assistant/frontend/releases/tag/20261125.0',
-    summary: 'Search for a place by name to position a zone on the map.',
+    release: 'Shipped in Home Assistant 2026.12',
+    releaseUrl: 'https://www.home-assistant.io/blog/2026/12/02/release-202612',
+    summary: 'Search for an address or place by name in the shared location selector used by the Zone Editor, config/options flows, and script/blueprint location fields.',
     highlights: [
       'Selecting a result updates coordinates and moves the map marker.',
       'Keeps existing map and radius editing intact.',
@@ -172,7 +172,8 @@ export const openSource = [
     project: 'Zephyr Project',
     logo: 'zephyr',
     title: 'Fixed STM32N6 SRAM_RW MPU region overflow',
-    status: 'submitted',
+    status: 'merged',
+    release: 'Dec 2026',
     url: 'https://github.com/zephyrproject-rtos/zephyr/pull/127147',
     relatedIssueUrl: 'https://github.com/zephyrproject-rtos/zephyr/issues/127057',
     summary:
@@ -218,7 +219,7 @@ export const skillGroups = [
     label: 'Languages',
     hint: 'Day-to-day implementation',
     accent: 'var(--skill-firmware)',
-    items: ['Embedded C (advanced)', 'MISRA C', 'C++ (basic)', 'Python', 'Shell Scripting'],
+    items: ['Embedded C (advanced)', 'MISRA C', 'C++ (intermediate)', 'Python', 'Shell Scripting'],
   },
   {
     label: 'Protocols',
@@ -318,10 +319,10 @@ export const experience = [
   {
     company: 'Defence Research and Development Organisation (DRDO)',
     title: 'Project Student',
-    period: 'Dec 2016 – Mar 2017',
+    period: '19 Dec 2016 – 21 Mar 2017',
     location: 'Chennai, Tamil Nadu, India',
     internship: true,
-    summary: 'Designed and developed a working prototype of a regenerative braking system for the Mark-4 Main Battle Tank, reporting to scientists in the robotics department of CVRDE.',
+    summary: 'Designed and developed a working prototype of a regenerative braking system for the ARJUN Mark-2 Main Battle Tank, reporting to scientists in the robotics department of CVRDE.',
     achievements: [],
     focus: ['Defence R&D', 'Prototype Engineering'],
   },
