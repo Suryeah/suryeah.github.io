@@ -6,6 +6,12 @@
   margin-top: 2.5rem;
 }
 
+.sidePanels {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
 .panel {
   padding: 1.25rem;
   border: 1px solid var(--border);

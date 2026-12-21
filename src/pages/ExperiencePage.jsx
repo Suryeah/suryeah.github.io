@@ -30,6 +30,9 @@ const timelineItems = experience.map((exp) => ({
   tags: exp.focus,
 }));
 
+const awards = recognition.filter((item) => item.kind === 'Award');
+const patentsAndIp = recognition.filter((item) => item.kind !== 'Award');
+
 const ExperiencePage = () => (
   <section id="experience" className="section section-alt" aria-labelledby="experience-title">
     <div className="section-inner">
@@ -39,9 +42,9 @@ const ExperiencePage = () => (
       <Timeline items={timelineItems} />
       <div className={styles.panels}>
         <div className={styles.panel}>
-          <h3 className={styles.panelTitle}>Awards &amp; IP</h3>
+          <h3 className={styles.panelTitle}>Patents &amp; IP</h3>
           <ul className={styles.list}>
-            {recognition.map((item) => (
+            {patentsAndIp.map((item) => (
               <li key={item.title}>
                 <p className={styles.itemTitle}>{item.title} <span className={styles.kind}>{item.kind}</span></p>
                 <p className={styles.itemDetail}>{item.detail}</p>
@@ -49,11 +52,24 @@ const ExperiencePage = () => (
             ))}
           </ul>
         </div>
-        <div className={styles.panel}>
-          <h3 className={styles.panelTitle}>Languages</h3>
-          <ul className={styles.tags}>
-            {languages.map((lang) => <li key={lang} className="tag">{lang}</li>)}
-          </ul>
+        <div className={styles.sidePanels}>
+          <div className={styles.panel}>
+            <h3 className={styles.panelTitle}>Awards</h3>
+            <ul className={styles.list}>
+              {awards.map((item) => (
+                <li key={item.title}>
+                  <p className={styles.itemTitle}>{item.title} <span className={styles.kind}>{item.kind}</span></p>
+                  <p className={styles.itemDetail}>{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={styles.panel}>
+            <h3 className={styles.panelTitle}>Languages</h3>
+            <ul className={styles.tags}>
+              {languages.map((lang) => <li key={lang} className="tag">{lang}</li>)}
+            </ul>
+          </div>
         </div>
       </div>
     </div>
