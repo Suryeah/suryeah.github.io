@@ -22,7 +22,7 @@ export const hero = {
   coreStack: ['Embedded C', 'Embedded Linux', 'FreeRTOS / Micrium', 'STM32', 'TI AM263x · AM68 · AM69', 'CAN · SPI · I2C · UART'],
   stats: [
     { value: '7+', label: 'Years in embedded engineering' },
-    { value: '1', label: 'Patent application' },
+    { value: '2', label: 'Patent & invention disclosures' },
   ],
   availability: 'Open to relocation · Willing to work globally',
 };
@@ -333,6 +333,12 @@ export const recognition = [
     kind: 'Award',
     title: 'Pride Pack (Outstanding Performance)',
     detail: 'Mistral Solutions, for AM68/AM69 SK SDK release delivery.',
+  },
+  {
+    kind: 'Invention disclosure',
+    title: 'Intelligent Communication and Adaptive Control for Home Appliances',
+    detail:
+      'BSH Home Appliances Group (Bosch) · Co-Inventor · 2025 · Internal Invention Disclosure. Contributed as a co-inventor to an embedded-systems innovation focused on improving communication between home appliances and connected accessories. The invention explores a cost-effective approach to enabling adaptive accessory behavior through existing electrical interfaces, minimizing additional wiring and hardware requirements. The proposed solution emphasizes reliable communication, intelligent device coordination, scalability, and improved integration of appliance subsystems. Key technical areas: Embedded Systems & Firmware, Microcontroller-Based Control, Appliance-to-Accessory Communication, Signal Processing, Hardware-Software Integration, and System Reliability & Optimization.',
   },
   {
     kind: 'Patent application',
