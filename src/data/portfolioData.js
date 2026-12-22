@@ -331,6 +331,16 @@ export const experience = [
 export const recognition = [
   {
     kind: 'Award',
+    title: 'Zephyr Technical Contributor',
+    detail:
+      'The Linux Foundation · Dec 2026 · For merged Zephyr PR #127147, the STM32N6 SRAM_RW MPU overflow fix.',
+    url: 'https://www.credly.com/badges/d8f5f8f2-389a-4dd3-bf43-73a7db0f7430',
+    image:
+      'https://images.credly.com/images/a77b7f85-70b0-42ab-9519-67ee509fbc0c/image.png',
+    linkLabel: 'Verify on Credly',
+  },
+  {
+    kind: 'Award',
     title: 'Pride Pack (Outstanding Performance)',
     detail: 'Mistral Solutions, for AM68/AM69 SK SDK release delivery.',
   },

@@ -57,9 +57,21 @@ const ExperiencePage = () => (
             <h3 className={styles.panelTitle}>Awards</h3>
             <ul className={styles.list}>
               {awards.map((item) => (
-                <li key={item.title}>
-                  <p className={styles.itemTitle}>{item.title} <span className={styles.kind}>{item.kind}</span></p>
-                  <p className={styles.itemDetail}>{item.detail}</p>
+                <li key={item.title} className={item.image ? styles.awardWithBadge : undefined}>
+                  {item.image && (
+                    <a href={item.url} target="_blank" rel="noreferrer" aria-label={`${item.title} — ${item.linkLabel}`}>
+                      <img className={styles.badgeImage} src={item.image} alt={`${item.title} badge`} loading="lazy" />
+                    </a>
+                  )}
+                  <div>
+                    <p className={styles.itemTitle}>{item.title} <span className={styles.kind}>{item.kind}</span></p>
+                    <p className={styles.itemDetail}>{item.detail}</p>
+                    {item.url && (
+                      <a className={styles.verifyLink} href={item.url} target="_blank" rel="noreferrer">
+                        {item.linkLabel} ↗
+                      </a>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>

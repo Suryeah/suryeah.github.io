@@ -54,6 +54,32 @@
   font-size: 14px;
 }
 
+.awardWithBadge {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.badgeImage {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  object-fit: contain;
+}
+
+.verifyLink {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.verifyLink:hover {
+  text-decoration: underline;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
